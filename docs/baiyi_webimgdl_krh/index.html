@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="extension-policy-author" content="baiyi_webimgdl_krh"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy - Webpage Image Downloader</title>
+<style>
+  :root { color-scheme: light; --ink:#1f2328; --muted:#57606a; --line:#d8dee4; --accent:#0969da; --bg:#ffffff; --soft:#f6f8fa; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; }
+  .wrap { max-width:860px; margin:0 auto; padding:32px 20px 72px; }
+  h1 { font-size:30px; line-height:1.3; margin:0 0 8px; }
+  h2 { font-size:21px; line-height:1.4; margin:36px 0 10px; padding-bottom:8px; border-bottom:1px solid var(--line); }
+  h3 { font-size:17px; margin:22px 0 6px; }
+  p, li { color:var(--ink); }
+  p { margin:10px 0; }
+  ul { margin:10px 0; padding-left:24px; }
+  li { margin:6px 0; }
+  .meta { color:var(--muted); font-size:14px; margin-bottom:28px; }
+  .note { background:var(--soft); border:1px solid var(--line); border-radius:8px; padding:14px 18px; margin:18px 0; }
+  a { color:var(--accent); text-decoration:none; word-break:break-word; }
+  a:hover { text-decoration:underline; }
+  code { background:var(--soft); border:1px solid var(--line); border-radius:4px; padding:1px 5px; font-size:14px; }
+  table { width:100%; border-collapse:collapse; margin:14px 0; font-size:15px; }
+  th, td { border:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top; }
+  th { background:var(--soft); font-weight:600; }
+  footer { margin-top:48px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
+  @media (max-width:600px) { .wrap { padding:24px 16px 56px; } h1 { font-size:25px; } table, thead, tbody, tr, th, td { display:block; } th { border-bottom:0; } td { border-top:0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Privacy Policy</h1>
+<p class="meta">Webpage Image Downloader &middot; Effective date: December 9, 2026 (2026-12-09)</p>
+
+<p>This policy explains how <strong>Webpage Image Downloader</strong> (the "Extension") handles information. The Extension is a Chrome Manifest V3 extension that downloads images from a designated test page, turns pages automatically, and keeps a local download log. It also offers optional sign-in and membership through ShipLang.com.</p>
+
+<p>Developer contact: <a href="mailto:baiyixx2@gmail.com">baiyixx2@gmail.com</a>.</p>
+
+<div class="note">
+<p>The developer and ShipLang.com work in partnership. This product is not operated by or on behalf of ShipLang. ShipLang provides AI development software and the sign-in and payment technology stack that developers use to build products.</p>
+</div>
+
+<h2>1. Information We Handle</h2>
+
+<h3>1.1 Information stored only on your device</h3>
+<p>The following data is kept in the browser's local extension storage (<code>chrome.storage.local</code>) and is not uploaded to any server by this Extension:</p>
+<ul>
+  <li><strong>Download log:</strong> image title, image URL, download time and completion status, for the most recent 200 entries. The log is shown in the popup and can be cleared at any time with the "Clear Log" button.</li>
+  <li><strong>Usage state:</strong> remaining free downloads, a quota version marker, and a short-lived task token used to count one completed download task. These are used only to enforce the free trial limit.</li>
+  <li><strong>Task state:</strong> current page number, image counts, running status and temporary task identifiers, used to resume or stop an in-progress download.</li>
+</ul>
+
+<h3>1.2 Information associated with sign-in and membership</h3>
+<p>If you choose to sign in, the ShipLang SDK stores a local <code>userInfo</code> record containing your account identifier (<code>uid</code>), email address, avatar and membership expiry time (<code>end_at</code>). The Extension reads this record only to decide whether an active membership exists and which account status to display.</p>
+<p>When you open the sign-in or payment window, the Extension passes the following values to <code>https://crx.shiplang.com/</code> so that ShipLang can complete the request: the product identifier (<code>appid</code>), the browser extension ID (<code>gid</code>), the Extension version (<code>ver</code>), your account identifier (<code>uid</code>, if already signed in) and your local membership expiry value (<code>local_end_at</code>, if available). Your browser interface language is included in the destination URL path so the page is shown in the matching language.</p>
+<p>Sign-in is provided through Google. Google's handling of your account information is described in the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</p>
+
+<h2>2. How We Use Information</h2>
+<ul>
+  <li>To download images and write a completion log for each image.</li>
+  <li>To automatically move to the next page and stop on the last page.</li>
+  <li>To count free trial usage and show the remaining number of downloads.</li>
+  <li>To display sign-in status and membership status, and to open the sign-in or payment page when you ask for it.</li>
+</ul>
+<p>The Extension does not collect browsing history, does not read pages other than the designated test URL, and does not run advertising or analytics trackers.</p>
+
+<h2>3. Permissions and Why They Are Needed</h2>
+<table>
+  <thead><tr><th>Permission / Access</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td><code>activeTab</code></td><td>Read the address of the currently open tab when you open the popup, to confirm it is the supported image download page.</td></tr>
+    <tr><td><code>downloads</code></td><td>Save the images you request, watch their completion state, and write the local download log.</td></tr>
+    <tr><td><code>scripting</code></td><td>Inject the content script into an already open target page when the Extension was loaded after that page was opened.</td></tr>
+    <tr><td><code>storage</code></td><td>Store the download log, usage counters, temporary task state and ShipLang sign-in record on your device.</td></tr>
+    <tr><td>Host access to <code>https://e.shiplang.com/test/img*</code></td><td>Read the image list and the "Next Page" button on the designated test page only. No global access to all websites is requested.</td></tr>
+    <tr><td>Uninstall redirect</td><td>After you sign in, a one-time uninstall URL is set so that ShipLang receives your account identifier and the Extension version if you remove the Extension.</td></tr>
+  </tbody>
+</table>
+
+<h2>4. Third-Party Services</h2>
+<ul>
+  <li><strong>ShipLang.com</strong> provides sign-in and membership/payment services. It stores the email address, avatar and membership expiry information needed for login and membership, and protects that data. Data is retained until you request deletion; no backup copies are kept. You can request deletion by writing to <a href="mailto:support@shiplang.com">support@shiplang.com</a>, including the extension name or download link and the reason for your request. Requests are handled within 7 days.</li>
+  <li><strong>Google</strong> provides the sign-in option. See the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</li>
+</ul>
+<p>This privacy page itself does not load external scripts, fonts, or tracking services.</p>
+
+<h2>5. Data Retention and Your Choices</h2>
+<ul>
+  <li>Local download logs are limited to the newest 200 entries and can be deleted at any time using "Clear Log" in the popup. Removing the Extension deletes its local storage.</li>
+  <li>The sign-in record is kept locally until you request deletion from ShipLang.com as described above.</li>
+  <li>You can use the image download features without signing in, subject to the free trial limit. The free region option applies automatically when the browser interface language is <code>zh-CN</code>.</li>
+  <li>You may stop a download at any time with the "Stop Download" button, which also cancels the pending trial charge for that task.</li>
+</ul>
+
+<h2>6. Contact</h2>
+<p>For questions about this policy or about data handled by the Extension, contact the developer at <a href="mailto:baiyixx2@gmail.com">baiyixx2@gmail.com</a>. For account, membership or payment data held by ShipLang.com, contact <a href="mailto:support@shiplang.com">support@shiplang.com</a>.</p>
+
+<footer>
+<p>Webpage Image Downloader &middot; Privacy Policy &middot; Last updated December 9, 2026</p>
+</footer>
+
+</div>
+</body>
+</html>
